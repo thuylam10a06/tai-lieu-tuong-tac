@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#71865d">
+<title>Yêu và đồng cảm | Góc học tập tương tác</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4eb;--paper:#fffefa;--green:#71865d;--deep:#354432;--lime:#dce8c8;--gold:#e7c66c;--pink:#e9b9aa;--ink:#48483d;--muted:#858474;--line:#e9e3d4;--shadow:0 16px 45px #4c51301a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro',sans-serif}
+.hero{padding:56px max(7%,calc((100% - 1120px)/2));background:radial-gradient(circle at 88% 20%,#fff8d9 0 8%,transparent 9%),linear-gradient(125deg,#e6edd9,#f8edcf);position:relative;overflow:hidden}
+.hero:after{content:"✿";position:absolute;right:9%;bottom:-45px;font-size:190px;color:#71865d18;transform:rotate(-20deg)}
+.eyebrow{font-size:11px;letter-spacing:3px;font-weight:800;color:var(--green)}
+h1,h2,.serif{font-family:'Playfair Display',serif;color:var(--deep)}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.05;margin:16px 0}
+.hero p{max-width:680px;line-height:1.9;font-size:15px}
+.hero-tag{display:inline-block;margin-top:12px;padding:9px 14px;border:1px solid #71865d44;border-radius:30px;color:var(--deep);font-size:12px;font-weight:700}
+.nav-wrap{position:sticky;top:0;z-index:20;background:#fffefaed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{max-width:1120px;margin:auto;padding:12px 18px;display:flex;gap:8px;overflow-x:auto}
+nav button{white-space:nowrap;border:0;border-radius:30px;padding:10px 15px;background:#f1efe5;color:var(--deep);font:700 12px 'Be Vietnam Pro';cursor:pointer;transition:.2s}
+nav button.active,nav button:hover{background:var(--green);color:white}
+main{max-width:1080px;margin:38px auto;padding:0 20px 80px}
+section{display:none;animation:rise .4s ease}section.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+.section-head{margin-bottom:24px}.section-head h2{font-size:clamp(30px,5vw,42px);margin:8px 0}.section-head p{line-height:1.8;color:var(--muted);max-width:760px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px;margin:15px 0;box-shadow:var(--shadow)}
+.card h3{color:var(--deep);margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{background:#f1f2e7;border-radius:18px;padding:20px;min-height:130px}
+.tile b{display:block;color:var(--green);font:700 30px 'Playfair Display';margin-bottom:8px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:12px 18px;background:var(--green);color:white;font:700 13px 'Be Vietnam Pro';cursor:pointer;transition:.2s}
+.btn:hover{filter:brightness(.93);transform:translateY(-1px)}.btn.light{background:#eeeadd;color:var(--deep)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.flash{min-height:245px;display:grid;place-items:center;text-align:center;background:linear-gradient(140deg,#edf1e5,#fff8e6);cursor:pointer;user-select:none}
+.flash strong{display:block;font:700 clamp(25px,4vw,36px) 'Playfair Display';color:var(--deep);max-width:680px}
+.flash small{display:block;margin-top:18px;color:var(--muted);letter-spacing:1px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.option{border:1px solid var(--line);border-radius:14px;background:white;padding:15px;text-align:left;color:var(--ink);font:500 13px/1.7 'Be Vietnam Pro';cursor:pointer;transition:.18s}
+.option:hover:not(:disabled){border-color:var(--green);background:#f5f7ef}
+.option:disabled{opacity:1;cursor:default}.option.correct{background:#e8f1e2;border-color:#7b9a69}.option.wrong{background:#f8e9e3;border-color:#cf8a75}
+.feedback{display:none;padding:14px 16px;border-radius:13px;line-height:1.75;font-size:13px;margin:14px 0}.feedback.show{display:block}.feedback.good{background:#eaf2e5;color:#46623d}.feedback.bad{background:#f8e9e3;color:#925744}
+.progress{height:8px;border-radius:20px;background:#ece8dc;overflow:hidden;margin:14px 0}.progress span{display:block;height:100%;width:0;background:var(--green);transition:.3s}
+input{width:min(100%,520px);padding:14px;border:1px solid var(--line);border-radius:12px;font:14px 'Be Vietnam Pro';outline:none}input:focus{border-color:var(--green);box-shadow:0 0 0 3px #71865d20}
+.scenario{background:white;border:1px solid var(--line);padding:18px;border-radius:16px;margin:12px 0}
+.stat{background:#f0f1e6;border-radius:17px;text-align:center;padding:20px}.stat b{display:block;font:700 34px 'Playfair Display';color:var(--green)}
+.muted{font-size:12px;color:var(--muted);line-height:1.7}.pill{font-size:11px;padding:6px 10px;border-radius:30px;background:#edf1e5;color:var(--deep);font-weight:700}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:11px;letter-spacing:1px}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.options{grid-template-columns:1fr}.hero{padding:42px 23px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="eyebrow">NGỮ VĂN 10 · TÀI LIỆU HỌC TẬP TƯƠNG TÁC</div>
+ <h1>Yêu và<br>đồng cảm<span style="color:#9aab78">.</span></h1>
+ <p>Cùng khám phá ý nghĩa của yêu thương và đồng cảm qua những hoạt động ghi nhớ, thử thách kiến thức và tình huống gần gũi trong cuộc sống.</p>
+ <span class="hero-tag">✿ Học bằng cách khám phá · Luyện tập · Tự đánh giá</span>
+</header>
+<div class="nav-wrap"><nav>
+<button class="active" data-tab="home">⌂ Tổng quan</button>
+<button data-tab="cards">✦ Thẻ ghi nhớ</button>
+<button data-tab="quiz">✎ Trắc nghiệm</button>
+<button data-tab="fill">✿ Điền từ</button>
+<button data-tab="cases">♡ Tình huống</button>
+<button data-tab="review">↻ Ôn tập & kết quả</button>
+</nav></div>
+<main>
+<section id="home" class="active">
+ <div class="section-head"><div class="eyebrow">WELCOME</div><h2>Chào mừng đến với góc học tập!</h2><p>Hãy học theo thứ tự hoặc chọn phần em muốn luyện tập. Sau mỗi hoạt động, hãy đọc phản hồi để hiểu vì sao đáp án đúng hoặc chưa phù hợp.</p></div>
+ <div class="grid">
+  <div class="tile"><b>01</b><strong>Ghi nhớ</strong><p class="muted">Ôn lại những khái niệm và biểu hiện quan trọng.</p></div>
+  <div class="tile"><b>02</b><strong>Luyện tập</strong><p class="muted">Trả lời câu hỏi và nhận giải thích ngay lập tức.</p></div>
+  <div class="tile"><b>03</b><strong>Vận dụng</strong><p class="muted">Thử lựa chọn cách ứng xử trong tình huống thực tế.</p></div>
+ </div>
+ <div class="card"><h3>🎯 Mục tiêu học tập</h3><p>• Hiểu được ý nghĩa của yêu thương và đồng cảm.</p><p>• Nhận biết những biểu hiện của sự quan tâm, thấu hiểu.</p><p>• Biết tôn trọng sự khác biệt và không vội vàng phán xét.</p><p>• Vận dụng bài học vào cách ứng xử hằng ngày.</p><button class="btn" onclick="go('cards')">Bắt đầu học →</button></div>
+ <p class="muted">Lưu ý: Đây là phần luyện tập khái niệm và vận dụng theo chủ đề. Khi có văn bản SGK/phiếu học tập gốc, nội dung câu hỏi đọc hiểu cần được đối chiếu và bổ sung theo đúng văn bản.</p>
+</section>
+<section id="cards">
+ <div class="section-head"><div class="eyebrow">PHẦN 01</div><h2>Thẻ ghi nhớ kiến thức</h2><p>Đọc câu hỏi, thử tự trả lời rồi nhấn vào thẻ để xem nội dung ở mặt sau.</p></div>
+ <div class="card flash" id="flash" role="button" tabindex="0"><div><strong id="flashText"></strong><small id="flashHint">NHẤN ĐỂ LẬT THẺ ↻</small></div></div>
+ <div class="row"><button class="btn light" id="prevCard">← Thẻ trước</button><span class="pill" id="cardNum">1 / 6</span><button class="btn" id="nextCard">Thẻ tiếp →</button></div>
+</section>
+<section id="quiz">
+ <div class="section-head"><div class="eyebrow">PHẦN 02</div><h2>Thử thách trắc nghiệm</h2><p>Chọn một đáp án. Hệ thống sẽ đánh dấu lựa chọn và giải thích sau mỗi câu.</p></div>
+ <div class="card"><div class="row" style="justify-content:space-between"><b id="qNum">Câu 1 / 8</b><span class="pill" id="qScore">Điểm: 0</span></div><div class="progress"><span id="qProgress"></span></div><h3 id="qText"></h3><div class="options" id="qOptions"></div><div class="feedback" id="qFeedback"></div><div class="row"><button class="btn" id="qNext" disabled>Câu tiếp theo →</button><button class="btn light" id="qRestart">Làm lại</button></div></div>
+</section>
+<section id="fill">
+ <div class="section-head"><div class="eyebrow">PHẦN 03</div><h2>Điền từ còn thiếu</h2><p>Nhập từ hoặc cụm từ phù hợp để hoàn thành câu.</p></div>
+ <div class="card"><span class="pill" id="fillNum">Câu 1 / 4</span><h3 id="fillText" style="margin-top:20px"></h3><input id="fillAnswer" placeholder="Nhập câu trả lời của em..."><div class="row" style="margin-top:14px"><button class="btn" id="fillCheck">Kiểm tra</button><button class="btn light" id="fillNext">Câu tiếp theo</button></div><div class="feedback" id="fillFeedback"></div></div>
+</section>
+<section id="cases">
+ <div class="section-head"><div class="eyebrow">PHẦN 04</div><h2>Em sẽ lựa chọn thế nào?</h2><p>Đọc tình huống và chọn cách ứng xử thể hiện sự quan tâm, thấu hiểu và tôn trọng.</p></div>
+ <div class="card"><span class="pill" id="caseNum">Tình huống 1 / 4</span><h3 id="caseText" style="margin-top:20px"></h3><div id="caseOptions"></div><div class="feedback" id="caseFeedback"></div><button class="btn" id="caseNext" disabled>Tình huống tiếp →</button></div>
+</section>
+<section id="review">
+ <div class="section-head"><div class="eyebrow">PHẦN 05</div><h2>Ôn tập & tự đánh giá</h2><p>Các câu trắc nghiệm trả lời chưa đúng sẽ được lưu tại đây để em xem lại.</p></div>
+ <div class="card"><h3>↻ Những câu cần ôn lại</h3><div id="wrongList"><p class="muted">Chưa có câu sai nào. Hãy thử phần trắc nghiệm nhé!</p></div><div class="row"><button class="btn" id="retryWrong">Làm lại câu sai</button><button class="btn light" id="clearWrong">Xóa danh sách</button></div></div>
+ <div class="card"><h3>📊 Kết quả học tập</h3><div class="grid"><div class="stat"><b id="statScore">—</b><span class="muted">Điểm trắc nghiệm</span></div><div class="stat"><b id="statDone">0/8</b><span class="muted">Câu đã trả lời</span></div><div class="stat"><b id="statWrong">0</b><span class="muted">Câu cần ôn</span></div></div><p id="resultMessage" class="muted" style="margin-top:18px">Hoàn thành phần trắc nghiệm để xem nhận xét.</p></div>
+</section>
+</main>
+<footer>YÊU VÀ ĐỒNG CẢM · HỌC TẬP BẰNG SỰ THẤU HIỂU</footer>
+<script>
+const $=id=>document.getElementById(id);
+function go(id){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='review')renderWrong()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+const cards=[
+ ['Yêu thương là gì?','Là tình cảm quan tâm, quý mến, trân trọng và mong muốn những điều tốt đẹp đến với người khác.'],
+ ['Đồng cảm là gì?','Là khả năng thấu hiểu cảm xúc, hoàn cảnh và suy nghĩ của người khác.'],
+ ['Biểu hiện của yêu thương','Quan tâm, giúp đỡ, chia sẻ, tôn trọng và trân trọng những điều bình dị.'],
+ ['Biểu hiện của đồng cảm','Biết lắng nghe, đặt mình vào hoàn cảnh người khác và không vội vàng phán xét.'],
+ ['Ý nghĩa của đồng cảm','Giúp con người thấu hiểu, gắn kết và xây dựng những mối quan hệ tốt đẹp.'],
+ ['Bài học hành động','Rèn luyện sự quan tâm, lắng nghe, chia sẻ và thể hiện tình cảm bằng việc làm cụ thể.']
+];let ci=0,flipped=false;
+function drawCard(){$('flashText').textContent=cards[ci][flipped?1:0];$('flashHint').textContent=flipped?'NHẤN ĐỂ QUAY LẠI':'NHẤN ĐỂ LẬT THẺ ↻';$('cardNum').textContent=(ci+1)+' / '+cards.length}
+function flip(){flipped=!flipped;drawCard()}$('flash').addEventListener('click',flip);$('flash').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});$('prevCard').onclick=()=>{ci=(ci-1+cards.length)%cards.length;flipped=false;drawCard()};$('nextCard').onclick=()=>{ci=(ci+1)%cards.length;flipped=false;drawCard()};drawCard();
+const questions=[
+ {q:'Đồng cảm được hiểu đúng nhất là gì?',a:['Luôn đồng ý với mọi ý kiến','Thấu hiểu và chia sẻ cảm xúc của người khác','Chỉ quan tâm đến người thân','Đánh giá người khác qua vẻ ngoài'],c:1,e:'Đồng cảm là cố gắng thấu hiểu cảm xúc và hoàn cảnh của người khác.'},
+ {q:'Hành động nào thể hiện sự yêu thương?',a:['Thờ ơ trước khó khăn','Chế giễu người khác','Quan tâm và giúp đỡ khi có thể','Chỉ nghĩ đến bản thân'],c:2,e:'Sự quan tâm và giúp đỡ là biểu hiện thiết thực của tình yêu thương.'},
+ {q:'Khi bạn buồn, em nên làm gì?',a:['Lắng nghe và hỏi thăm bạn','Cười nhạo bạn','Kể chuyện của bạn cho người khác','Phớt lờ bạn'],c:0,e:'Lắng nghe là bước quan trọng để hiểu cảm xúc của người khác.'},
+ {q:'Điều nào KHÔNG phải biểu hiện của đồng cảm?',a:['Tôn trọng sự khác biệt','Tìm hiểu hoàn cảnh','Vội vàng phán xét','Chia sẻ cảm xúc'],c:2,e:'Phán xét khi chưa hiểu rõ hoàn cảnh có thể khiến người khác bị tổn thương.'},
+ {q:'Đồng cảm có ý nghĩa gì?',a:['Làm tăng khoảng cách','Giúp con người thấu hiểu và gắn kết','Khiến mọi người giống nhau','Loại bỏ mọi bất đồng'],c:1,e:'Đồng cảm giúp con người hiểu nhau và xây dựng mối quan hệ tốt đẹp.'},
+ {q:'Đồng cảm có đồng nghĩa với việc luôn đồng ý không?',a:['Có, trong mọi trường hợp','Không, vẫn có thể khác quan điểm nhưng cần tôn trọng','Chỉ khi là bạn thân','Chỉ khi người khác đúng'],c:1,e:'Ta có thể không đồng ý nhưng vẫn lắng nghe và tôn trọng người khác.'},
+ {q:'Cách nào thể hiện sự trân trọng thiên nhiên?',a:['Bẻ cành cây','Xả rác nơi công cộng','Làm phiền động vật','Giữ gìn môi trường sống'],c:3,e:'Bảo vệ môi trường là một cách thể hiện sự trân trọng thế giới xung quanh.'},
+ {q:'Bài học quan trọng từ chủ đề này là gì?',a:['Chỉ quan tâm đến bản thân','Sống thờ ơ','Biết yêu thương, thấu hiểu và chia sẻ','Không cần lắng nghe'],c:2,e:'Yêu thương và đồng cảm cần được thể hiện qua suy nghĩ, thái độ và hành động.'}
+];
+let qi=0,score=0,answered=false,wrong=[],done=0,quizFinished=false,quizMode='all',activeQuestions=questions;
+function renderQ(){answered=false;const q=activeQuestions[qi];$('qNum').textContent='Câu '+(qi+1)+' / '+activeQuestions.length;$('qScore').textContent='Điểm: '+score;$('qProgress').style.width=(qi/activeQuestions.length*100)+'%';$('qText').textContent=q.q;$('qFeedback').className='feedback';$('qFeedback').textContent='';$('qNext').disabled=true;$('qNext').textContent=qi===activeQuestions.length-1?'Xem kết quả':'Câu tiếp theo →';$('qOptions').innerHTML='';q.a.forEach((a,i)=>{const b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+a;b.onclick=()=>chooseQ(i);$('qOptions').appendChild(b)})}
+function chooseQ(i){if(answered)return;answered=true;const q=activeQuestions[qi],ok=i===q.c;if(ok)score++;else if(quizMode==='all'&&!wrong.includes(questions.indexOf(q)))wrong.push(questions.indexOf(q));done++;[...$('qOptions').children].forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('correct');if(j===i&&!ok)b.classList.add('wrong')});$('qFeedback').className='feedback show '+(ok?'good':'bad');$('qFeedback').textContent=(ok?'✓ Chính xác! ':'✗ Chưa đúng. ')+q.e;$('qScore').textContent='Điểm: '+score;$('qNext').disabled=false}
+function nextQ(){if(!answered)return;if(qi<activeQuestions.length-1){qi++;renderQ()}else{quizFinished=true;$('qText').textContent='Em hoàn thành lượt luyện tập!';$('qOptions').innerHTML='';$('qFeedback').className='feedback show good';$('qFeedback').textContent='Kết quả: '+score+'/'+activeQuestions.length+'. '+(score>=6?'Rất tốt! Hãy tiếp tục phát huy.':'Hãy xem lại lời giải và thử sức thêm lần nữa nhé!');$('qNext').disabled=true;$('qProgress').style.width='100%';if(quizMode==='all')updateStats()}}
+function startQuiz(list=questions,mode='all'){activeQuestions=list;quizMode=mode;qi=0;score=0;done=0;quizFinished=false;renderQ()}
+$('qNext').onclick=nextQ;$('qRestart').onclick=()=>startQuiz();startQuiz();
+function updateStats(){$('statScore').textContent=quizFinished?score+'/'+activeQuestions.length:'—';$('statDone').textContent=done+'/8';$('statWrong').textContent=wrong.length;$('resultMessage').textContent=quizFinished?(score>=6?'Em đã nắm khá tốt kiến thức trọng tâm. Hãy tiếp tục vận dụng vào thực tế.':'Em nên xem lại các câu sai, đọc phần giải thích và luyện tập thêm.'):'Hoàn thành phần trắc nghiệm để xem nhận xét.'}
+const fills=[
+ {q:'Khả năng thấu hiểu cảm xúc và hoàn cảnh của người khác được gọi là ______.',a:['đồng cảm'],e:'Đồng cảm là khả năng thấu hiểu cảm xúc và hoàn cảnh của người khác.'},
+ {q:'Biết quan tâm, chia sẻ và giúp đỡ là những biểu hiện của tình ______.',a:['yêu thương','thương yêu'],e:'Yêu thương được thể hiện qua sự quan tâm và hành động tích cực.'},
+ {q:'Trước khi đánh giá người khác, chúng ta nên biết ______ họ.',a:['lắng nghe','tìm hiểu'],e:'Lắng nghe và tìm hiểu giúp ta tránh phán xét vội vàng.'},
+ {q:'Đồng cảm giúp con người thấu hiểu và ______ với nhau hơn.',a:['gắn kết','kết nối'],e:'Đồng cảm giúp xây dựng sự gắn kết giữa con người.'}
+];let fi=0;
+function drawFill(){$('fillText').textContent=fills[fi].q;$('fillAnswer').value='';$('fillFeedback').className='feedback';$('fillNum').textContent='Câu '+(fi+1)+' / '+fills.length}
+$('fillCheck').onclick=()=>{const val=$('fillAnswer').value.trim().toLocaleLowerCase('vi');const ok=fills[fi].a.some(a=>val===a);$('fillFeedback').className='feedback show '+(ok?'good':'bad');$('fillFeedback').textContent=ok?'✓ Chính xác! '+fills[fi].e:'Chưa chính xác. Gợi ý: '+fills[fi].a[0]+'. Em hãy thử lại nhé!'};$('fillNext').onclick=()=>{fi=(fi+1)%fills.length;drawFill()};drawFill();
+const cases=[
+ {q:'Một bạn trong lớp bị điểm thấp và đang buồn. Em sẽ làm gì?',a:['Chế giễu bạn','Lắng nghe, động viên và hỗ trợ bạn học tập','Kể điểm của bạn cho cả lớp'],c:1,e:'Động viên và hỗ trợ là cách thể hiện sự quan tâm, tôn trọng cảm xúc của bạn.'},
+ {q:'Một người bạn ít nói và thường ngồi một mình. Em nên làm gì?',a:['Tự suy đoán và gán nhãn cho bạn','Tránh xa bạn','Chủ động hỏi thăm và lắng nghe nếu bạn muốn chia sẻ'],c:2,e:'Không nên vội phán xét. Hãy quan tâm và tôn trọng lựa chọn chia sẻ của bạn.'},
+ {q:'Một người bạn có quan điểm khác em. Cách ứng xử phù hợp là gì?',a:['Lắng nghe và trao đổi tôn trọng','Cắt lời và chế giễu','Ép bạn phải đồng ý'],c:0,e:'Đồng cảm không có nghĩa là phải đồng ý, mà là tôn trọng và tìm hiểu góc nhìn khác.'},
+ {q:'Em thấy một người vứt rác nơi công cộng. Em có thể làm gì?',a:['Làm theo','Nhắc nhở lịch sự và góp phần giữ gìn vệ sinh','Bỏ thêm rác'],c:1,e:'Quan tâm đến môi trường cũng là cách thể hiện trách nhiệm với thế giới xung quanh.'}
+];let si=0,sAnswered=false;
+function drawCase(){sAnswered=false;const s=cases[si];$('caseNum').textContent='Tình huống '+(si+1)+' / '+cases.length;$('caseText').textContent=s.q;$('caseFeedback').className='feedback';$('caseNext').disabled=true;$('caseNext').textContent=si===cases.length-1?'Hoàn thành':'Tình huống tiếp →';$('caseOptions').innerHTML='';s.a.forEach((a,i)=>{const b=document.createElement('button');b.className='option';b.style.display='block';b.style.width='100%';b.style.margin='9px 0';b.textContent=a;b.onclick=()=>chooseCase(i);$('caseOptions').appendChild(b)})}
+function chooseCase(i){if(sAnswered)return;sAnswered=true;const s=cases[si],ok=i===s.c;[...$('caseOptions').children].forEach((b,j)=>{b.disabled=true;if(j===s.c)b.classList.add('correct');if(j===i&&!ok)b.classList.add('wrong')});$('caseFeedback').className='feedback show '+(ok?'good':'bad');$('caseFeedback').textContent=(ok?'✓ Lựa chọn phù hợp! ':'✗ Em hãy suy nghĩ thêm. ')+s.e;$('caseNext').disabled=false}
+$('caseNext').onclick=()=>{if(!sAnswered)return;if(si<cases.length-1){si++;drawCase()}else{$('caseText').textContent='Em đã hoàn thành phần tình huống!';$('caseOptions').innerHTML='';$('caseFeedback').className='feedback show good';$('caseFeedback').textContent='Hãy vận dụng những điều đã học vào cuộc sống hằng ngày nhé!';$('caseNext').disabled=true}};drawCase();
+function renderWrong(){const box=$('wrongList');box.innerHTML='';if(!wrong.length){box.innerHTML='<p class="muted">🎉 Chưa có câu sai nào được lưu. Hãy làm phần trắc nghiệm để luyện tập nhé!</p>';return}wrong.forEach(i=>{const q=questions[i],d=document.createElement('div');d.className='scenario';const t=document.createElement('b');t.textContent=q.q;const a=document.createElement('p');a.textContent='Đáp án đúng: '+q.a[q.c];const e=document.createElement('p');e.className='muted';e.textContent=q.e;d.append(t,a,e);box.appendChild(d)})}
+$('retryWrong').onclick=()=>{if(!wrong.length){alert('Chưa có câu sai để ôn tập!');return}const list=wrong.map(i=>questions[i]);wrong=[];startQuiz(list,'review');go('quiz')};
+$('clearWrong').onclick=()=>{wrong=[];renderWrong();updateStats()};
+function renderWrongOnTab(){renderWrong();updateStats()}
+document.querySelector('button[data-tab="review"]').addEventListener('click',renderWrongOnTab);
+</script>
+</body>
+</html>
